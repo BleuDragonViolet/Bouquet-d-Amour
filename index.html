@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌹 Bouquet d'Amour — Offrez des roses animées</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ░░ GRAIN OVERLAY ░░ -->
+  <div class="grain"></div>
+
+  <!-- ░░ AMBIENT LIGHTS ░░ -->
+  <div class="ambient">
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__orb ambient__orb--3"></div>
+  </div>
+
+  <!-- ░░ PETAL RAIN ░░ -->
+  <div id="petal-rain" aria-hidden="true"></div>
+
+  <!-- ░░ CURSOR PETAL ░░ -->
+  <div id="cursor-petal" aria-hidden="true">🌸</div>
+
+  <!-- ░░ TOAST ░░ -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ════════════════════════════════════
+       HELP MODAL
+  ════════════════════════════════════ -->
+  <div id="help-modal" class="modal" role="dialog" aria-modal="true" aria-label="Guide d'utilisation">
+    <div class="modal__backdrop" onclick="toggleHelp()"></div>
+    <div class="modal__card">
+      <button class="modal__close" onclick="toggleHelp()" aria-label="Fermer">✕</button>
+      <div class="modal__header">
+        <span class="modal__icon">🌹</span>
+        <h2 class="modal__title">Guide du Bouquet</h2>
+        <p class="modal__subtitle">Tout ce qu'il faut savoir pour créer votre cadeau parfait</p>
+      </div>
+
+      <div class="guide-steps">
+        <div class="guide-step">
+          <div class="guide-step__num">01</div>
+          <div class="guide-step__body">
+            <strong>Choisissez le nombre de roses</strong>
+            <p>De 1 à 100 roses. Chaque quantité a une signification romantique unique — un tooltip vous la révèle en temps réel.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step__num">02</div>
+          <div class="guide-step__body">
+            <strong>Sélectionnez la couleur</strong>
+            <p>10 teintes romantiques disponibles. Chaque couleur possède son propre symbolisme floral.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step__num">03</div>
+          <div class="guide-step__body">
+            <strong>Personnalisez l'emballage 🎁</strong>
+            <p>Papier cadeau, ruban et nœud entièrement personnalisables. Le destinataire verra d'abord une boîte avant les roses.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step__num">04</div>
+          <div class="guide-step__body">
+            <strong>Rédigez votre message 💌</strong>
+            <p>Ajoutez votre prénom, celui de la personne aimée et un message tendre. Il apparaîtra après l'ouverture du cadeau.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-step__num">05</div>
+          <div class="guide-step__body">
+            <strong>Partagez le lien magique 🔗</strong>
+            <p>L'URL générée encode tous vos choix. Envoyez-la par SMS ou WhatsApp — le destinataire reçoit son expérience complète.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-tip">
+        <span class="guide-tip__icon">💡</span>
+        <p><strong>Astuce :</strong> 100 roses forment une composition en anneaux concentriques spectaculaire. Chaque ouverture de lien rejoue l'animation identique à ce que vous avez créé.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       SCREEN 1 · INTRO
+  ════════════════════════════════════ -->
+  <section id="screen-intro" class="screen screen--active">
+    <div class="intro">
+      <div class="intro__ornament">
+        <span class="intro__ornament-line"></span>
+        <span class="intro__ornament-rose">🌹</span>
+        <span class="intro__ornament-line"></span>
+      </div>
+      <h1 class="intro__title">Bouquet<br><em>d'Amour</em></h1>
+      <p class="intro__tagline">Créez un bouquet de roses animé &amp; partageable</p>
+      <div class="intro__actions">
+        <button class="btn btn--primary" onclick="goTo('screen-menu')">
+          <span class="btn__icon">🌹</span>
+          <span>Créer mon bouquet</span>
+        </button>
+        <button class="btn btn--ghost" onclick="toggleHelp()">
+          <span class="btn__icon">✦</span>
+          <span>Comment ça marche ?</span>
+        </button>
+      </div>
+      <div class="intro__scroll-hint">Défiler pour personnaliser ↓</div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SCREEN 2 · MENU CUSTOMIZER
+  ════════════════════════════════════ -->
+  <section id="screen-menu" class="screen screen--menu">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <button class="topbar__back" onclick="goTo('screen-intro')">← Accueil</button>
+      <div class="topbar__title">
+        <span class="topbar__rose">🌹</span>
+        <span>Personnalisation</span>
+      </div>
+      <button class="topbar__help" onclick="toggleHelp()">❓ Aide</button>
+    </div>
+
+    <div class="menu-layout">
+
+      <!-- ── PANEL A: Roses ── -->
+      <div class="panel" data-panel="roses">
+        <div class="panel__header">
+          <span class="panel__icon">🌹</span>
+          <h2 class="panel__title">Roses</h2>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="sl-nb">Nombre de roses</label>
+          <div class="range-wrap">
+            <input type="range" class="range-input" id="sl-nb"
+              min="1" max="100" value="7"
+              oninput="onNbChange(this)" aria-label="Nombre de roses">
+            <div class="range-display">
+              <span class="range-val" id="nb-val">7</span>
+              <span class="range-unit">roses</span>
+            </div>
+          </div>
+          <!-- Rose meaning badge -->
+          <div class="rose-meaning" id="rose-meaning">
+            <span class="rose-meaning__emoji" id="meaning-emoji">💕</span>
+            <div>
+              <div class="rose-meaning__title" id="meaning-title">Tendresse romantique</div>
+              <div class="rose-meaning__desc" id="meaning-desc">Un chiffre intime qui dit « je pense à toi »</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label">Couleur des roses</label>
+          <div class="swatch-grid" id="rose-swatches"></div>
+          <!-- Color meaning -->
+          <div class="color-meaning" id="color-meaning">
+            <span class="color-meaning__dot" id="color-dot"></span>
+            <span class="color-meaning__text" id="color-meaning-text">Rouge — Amour passionné &amp; désir</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PANEL B: Emballage ── -->
+      <div class="panel" data-panel="wrap">
+        <div class="panel__header">
+          <span class="panel__icon">🎁</span>
+          <h2 class="panel__title">Emballage</h2>
+        </div>
+
+        <div class="field">
+          <label class="field__label">Papier cadeau</label>
+          <div class="swatch-grid" id="wrap-swatches"></div>
+        </div>
+
+        <div class="field">
+          <label class="field__label">Ruban</label>
+          <div class="chip-row" id="ribbon-chips"></div>
+        </div>
+
+        <div class="field">
+          <label class="field__label">Nœud décoratif</label>
+          <div class="chip-row" id="bow-chips"></div>
+        </div>
+
+        <!-- Wrap preview mini -->
+        <div class="wrap-preview" id="wrap-preview" aria-hidden="true">
+          <div class="wrap-preview__box" id="wp-box">
+            <div class="wrap-preview__lid" id="wp-lid">
+              <div class="wrap-preview__rib-v" id="wp-rv-lid"></div>
+              <div class="wrap-preview__rib-h" id="wp-rh-lid"></div>
+            </div>
+            <div class="wrap-preview__body" id="wp-body">
+              <div class="wrap-preview__rib-v" id="wp-rv"></div>
+              <div class="wrap-preview__rib-h" id="wp-rh"></div>
+            </div>
+            <div class="wrap-preview__bow" id="wp-bow">🎀</div>
+          </div>
+          <span class="wrap-preview__label">Aperçu</span>
+        </div>
+      </div>
+
+      <!-- ── PANEL C: Message ── -->
+      <div class="panel" data-panel="message">
+        <div class="panel__header">
+          <span class="panel__icon">💌</span>
+          <h2 class="panel__title">Message</h2>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="inp-from">De la part de</label>
+          <input type="text" class="text-input" id="inp-from"
+            placeholder="Votre prénom…" oninput="updateURL()" maxlength="40">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="inp-to">Pour</label>
+          <input type="text" class="text-input" id="inp-to"
+            placeholder="Prénom du destinataire…" oninput="updateURL()" maxlength="40">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="inp-msg">Votre message</label>
+          <textarea class="text-input text-input--area" id="inp-msg"
+            placeholder="Je t'aime plus que toutes les roses du monde… ❤️"
+            oninput="updateURL()" maxlength="200"></textarea>
+          <div class="char-count"><span id="char-count">0</span>/200</div>
+        </div>
+      </div>
+
+      <!-- ── FOOTER ── -->
+      <div class="menu-footer">
+        <button class="btn btn--primary btn--large" onclick="goTo('screen-bouquet');launchBouquet()">
+          <span class="btn__icon">🌹</span>
+          <span>Voir mon bouquet</span>
+          <span class="btn__arrow">→</span>
+        </button>
+
+        <div class="url-section">
+          <div class="url-label">🔗 Lien partageable — cliquez pour copier</div>
+          <div class="url-card" id="url-card" onclick="copyURL()" role="button" tabindex="0"
+            onkeydown="if(event.key==='Enter')copyURL()" aria-label="Copier le lien">
+            <span class="url-text" id="url-display">Chargement…</span>
+            <span class="url-copy-icon">⎘</span>
+          </div>
+          <div class="url-hint">Ce lien encode toute votre personnalisation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════
+       SCREEN 3 · BOUQUET
+  ════════════════════════════════════ -->
+  <section id="screen-bouquet" class="screen screen--bouquet">
+    <div class="bouquet-topbar">
+      <button class="topbar__back" onclick="goTo('screen-menu')">← Modifier</button>
+      <button class="topbar__help" onclick="copyURL()">🔗 Partager</button>
+    </div>
+
+    <!-- Canvas wrap -->
+    <div id="canvas-wrap">
+      <!-- Gift overlay -->
+      <div id="gift-overlay">
+        <div class="gift-scene" id="gift-scene" onclick="openGift()" role="button"
+          tabindex="0" aria-label="Cliquer pour ouvrir le cadeau"
+          onkeydown="if(event.key==='Enter')openGift()">
+          <div class="g-body" id="g-body"><div class="g-body-shine"></div></div>
+          <div class="g-lid" id="g-lid">
+            <div class="g-lid-shine"></div>
+            <div class="g-rib-v lid-rib" id="g-rib-v-lid"></div>
+            <div class="g-rib-h lid-rib" id="g-rib-h-lid"></div>
+          </div>
+          <div class="g-rib-v" id="g-rib-v"></div>
+          <div class="g-rib-h" id="g-rib-h"></div>
+          <div class="g-bow" id="g-bow">🎀</div>
+        </div>
+        <div class="gift-label" id="gift-label">
+          Un cadeau pour <span class="gift-label__name" id="gift-to-name">toi</span> 💝
+        </div>
+        <div class="gift-pulse">Cliquez pour ouvrir ✨</div>
+      </div>
+
+      <canvas id="bouquet-canvas"></canvas>
+    </div>
+
+    <!-- Meaning badge on bouquet screen -->
+    <div class="bouquet-badge" id="bouquet-badge"></div>
+
+    <!-- Message bar -->
+    <div id="msg-bar" aria-live="polite"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
